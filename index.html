@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promivo AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5fc;color:#24213b;font-family:Arial,sans-serif}
+header{background:#fff;padding:22px 18px;border-bottom:1px solid #eee}
+.brand{font-size:25px;font-weight:800;color:#7555df}
+.brand span{color:#28243d}
+main{max-width:650px;margin:auto;padding:20px 16px}
+h1{font-size:27px;margin:12px 0}
+.sub{color:#77758a;line-height:1.5}
+.hero{background:linear-gradient(135deg,#7657e7,#a18af5);color:white;padding:25px;border-radius:20px;margin:20px 0}
+.hero p{line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tool{background:white;border:1px solid #ece9f5;border-radius:15px;padding:17px 12px;cursor:pointer}
+.tool b{display:block;margin:9px 0 5px}
+.tool small{color:#777}
+.icon{font-size:25px}
+.panel{background:white;border-radius:18px;padding:19px;margin-top:18px}
+label{display:block;font-weight:bold;font-size:13px;margin:15px 0 7px}
+input,textarea,select{width:100%;padding:13px;border:1px solid #ddd9e9;border-radius:10px;font-size:15px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:11px;padding:14px;background:#7657df;color:white;font-size:15px;font-weight:bold;width:100%;margin-top:15px;cursor:pointer}
+button:active{opacity:.8}
+.output{background:#f5f2ff;padding:14px;border-radius:12px;margin-top:15px;white-space:pre-wrap;line-height:1.6;display:none}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plan{border:1px solid #e8e3f5;border-radius:13px;padding:15px}
+.plan strong{font-size:22px;color:#7657df}
+footer{text-align:center;color:#999;padding:30px;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="brand">✦ Promivo<span> AI</span></div></header>
+<main>
+<h1>Your AI Marketing Assistant</h1>
+<p class="sub">Create better content, attract customers and grow your business.</p>
+<div class="hero">
+<h2>Grow your business with AI ✨</h2>
+<p>Your personal marketing assistant. Create posts, ads and content ideas in seconds.</p>
+</div>
+<h2>AI Tools</h2>
+<div class="grid">
+<div class="tool" onclick="choose('post')"><div class="icon">✍️</div><b>Post Writer</b><small>Create social media posts</small></div>
+<div class="tool" onclick="choose('ad')"><div class="icon">📣</div><b>Ad Creator</b><small>Write advertising copy</small></div>
+<div class="tool" onclick="choose('translate')"><div class="icon">🌍</div><b>Translator</b><small>Translate marketing text</small></div>
+<div class="tool" onclick="choose('plan')"><div class="icon">📅</div><b>Content Planner</b><small>Plan your weekly content</small></div>
+</div>
+<div class="panel">
+<h2 id="toolTitle">Create your content</h2>
+<p class="sub" id="toolDesc">Choose a tool above to get started.</p>
+<label>Business type</label>
+<select id="business">
+<option>Beauty Salon</option>
+<option>Restaurant / Cafe</option>
+<option>Online Store</option>
+<option>Hotel / Tourism</option>
+<option>Real Estate</option>
+<option>Fitness / Wellness</option>
+<option>Other Business</option>
+</select>
+<label>Your service or product</label>
+<input id="product" placeholder="e.g. Premium beauty treatments">
+<label>Your request</label>
+<textarea id="request" placeholder="Describe what you want to create..."></textarea>
+<button onclick="generate()">Create Content ✨</button>
+<div class="output" id="output"></div>
+<button id="copy" style="display:none;background:#292542" onclick="copyText()">Copy Result</button>
+</div>
+<div class="panel">
+<h2>Choose your plan</h2>
+<p class="sub">Start free. Upgrade when you need more.</p>
+<div class="plans">
+<div class="plan"><b>FREE</b><p>Basic tools</p><strong>$0</strong><p>Limited usage</p></div>
+<div class="plan"><b>PRO</b><p>More possibilities</p><strong>$9.99</strong><p>Monthly concept price</p></div>
+</div>
+</div>
+</main>
+<footer>Promivo AI · Your business growth assistant</footer>
+<script>
+let current='post';
+const info={
+post:['Post Writer','Create engaging social media posts.'],
+ad:['Ad Creator','Create persuasive advertising copy.'],
+translate:['Translator','Prepare text for another language.'],
+plan:['Content Planner','Create ideas for your next 7 days.']
+};
+function choose(tool){
+current=tool;
+document.getElementById('toolTitle').textContent=info[tool][0];
+document.getElementById('toolDesc').textContent=info[tool][1];
+document.getElementById('output').style.display='none';
+document.getElementById('copy').style.display='none';
+document.querySelector('.panel').scrollIntoView({behavior:'smooth'});
+}
+function generate(){
+const business=document.getElementById('business').value;
+const product=document.getElementById('product').value.trim()||'our services';
+const request=document.getElementById('request').value.trim()||'Attract new customers';
+let result='';
+if(current==='post'){
+result=`✨ Discover ${product}!\n\nAt ${business}, we believe in quality, care and great experiences.\n\nReady to discover the difference? Contact us today!\n\n#SmallBusiness #Quality #DiscoverMore`;
+}
+if(current==='ad'){
+result=`SPECIAL OFFER! 🎉\n\nLooking for ${product}?\n\n${business} is here to help you enjoy quality and great service.\n\nGet in touch today and discover what we can do for you!\n\nYour next great experience starts here.`;
+}
+if(current==='translate'){
+result=`TRANSLATION DEMO\n\nYour text: ${request}\n\nTo translate accurately, connect a translation or AI service in the next development stage.`;
+}
+if(current==='plan'){
+result=`YOUR 7-DAY CONTENT PLAN\n\nMONDAY: Introduce ${product}.\nTUESDAY: Share a useful tip.\nWEDNESDAY: Show behind the scenes.\nTHURSDAY: Share a customer story.\nFRIDAY: Present a special offer.\nSATURDAY: Answer common questions.\nSUNDAY: Share your business story.\n\nBusiness: ${business}\nGoal: ${request}`;
+}
+document.getElementById('output').textContent=result;
+document.getElementById('output').style.display='block';
+document.getElementById('copy').style.display='block';
+}
+function copyText(){
+navigator.clipboard.writeText(document.getElementById('output').textContent).then(()=>alert('Copied!')).catch(()=>alert('Please select and copy the text.'));
+}
+</script>
+</body>
+</html>
